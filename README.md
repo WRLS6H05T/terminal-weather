@@ -5,7 +5,7 @@
   <p><b>Android weather app and home screen widget with three themes: terminal, colored and greyscale.</b></p>
 
   <p>
-    <a href="https://github.com/WRLS6H05T/terminal-weather/releases/download/build-1/terminal-weather-1.0.apk"><b>Download APK</b></a> &nbsp;·&nbsp; <a href="#themes">Themes</a> &nbsp;·&nbsp; <a href="#widget">Widget</a> &nbsp;·&nbsp; <a href="#build-it-yourself">Build</a>
+    <a href="https://github.com/WRLS6H05T/terminal-weather/releases/download/build-2/terminal-weather-1.1.apk"><b>Download APK</b></a> &nbsp;·&nbsp; <a href="#themes">Themes</a> &nbsp;·&nbsp; <a href="#degrees">Degrees</a> &nbsp;·&nbsp; <a href="#widget">Widget</a> &nbsp;·&nbsp; <a href="#build-it-yourself">Build</a>
   </p>
 
 </div>
@@ -14,33 +14,33 @@
 
 ## Download
 
-**Release link (tag `build-1`), open it on the phone or right-click → Save link as:**
+**Release link (tag `build-2`), open it on the phone or right-click → Save link as:**
 
-<https://github.com/WRLS6H05T/terminal-weather/releases/download/build-1/terminal-weather-1.0.apk>
+<https://github.com/WRLS6H05T/terminal-weather/releases/download/build-2/terminal-weather-1.1.apk>
 
 **Raw link from the repo:**
 
-<https://github.com/WRLS6H05T/terminal-weather/raw/main/dist/terminal-weather-1.0.apk>
+<https://github.com/WRLS6H05T/terminal-weather/raw/main/dist/terminal-weather-1.1.apk>
 
 Same file, other paths:
 
-- `https://raw.githubusercontent.com/WRLS6H05T/terminal-weather/main/dist/terminal-weather-1.0.apk`
-- Release page: <https://github.com/WRLS6H05T/terminal-weather/releases/tag/build-1>
+- `https://raw.githubusercontent.com/WRLS6H05T/terminal-weather/main/dist/terminal-weather-1.1.apk`
+- Release page: <https://github.com/WRLS6H05T/terminal-weather/releases/tag/build-2>
 - Repo page: <https://github.com/WRLS6H05T/terminal-weather>
-- File in the repo: [`dist/terminal-weather-1.0.apk`](dist/terminal-weather-1.0.apk)
+- File in the repo: [`dist/terminal-weather-1.1.apk`](dist/terminal-weather-1.1.apk)
 
-> `terminal-weather-1.0.apk` · signed · Android 7.0+ · package `com.freebuff.terminalweather` · 5.7 MB
-> SHA-256 `96431b5cc4f5065db57fcb466ef25ef770879fc7f6cd07ed84dc558a421b9ef8` — compare the file before you install it: `sha256sum terminal-weather-1.0.apk`, or `certutil -hashfile terminal-weather-1.0.apk SHA256` on Windows.
+> `terminal-weather-1.1.apk` · version 1.1 (build 2) · signed · Android 7.0+ · package `com.freebuff.terminalweather` · 5.6 MB
+> SHA-256 `835224a7b20d9c55ec5a2133e5213c082a281a593f8cb5c2f3bd4024177f17c5` — compare the file before you install it: `sha256sum terminal-weather-1.1.apk`, or `certutil -hashfile terminal-weather-1.1.apk SHA256` on Windows.
 
 Or copy the file to the phone and open it. Android asks once to allow installs from this source.
 
 With a cable:
 
 ```bash
-adb install dist/terminal-weather-1.0.apk
+adb install dist/terminal-weather-1.1.apk
 ```
 
-The debug build has a different signature. If you installed that one first, remove the app before you install this APK.
+If you have version 1.0 installed, this file installs over it. The debug build has a different signature. If you installed that one first, remove the app before you install this APK.
 
 ## What it does
 
@@ -62,13 +62,24 @@ Open **Settings** and tap a theme:
 
 The setting is saved, so the app opens in the same theme. The widget follows the same theme.
 
+## Degrees
+
+Open **Settings** and pick **DEGREES**:
+
+| Choice | What you see |
+| --- | --- |
+| **Celsius (°C)** | 16°, feels like 13°C |
+| **Fahrenheit (°F)** | 60°, feels like 56°F |
+
+The widget shows the same unit, for example `60°F`. The setting is saved. Wind stays in km/h.
+
 ## Widget
 
-Long-press the home screen → **Widgets** → **Terminal Weather** → drag it out. It is 4×2.
+Long-press the home screen → **Widgets** → **Terminal Weather** → drag it out. It is 3×2 and you can resize it.
 
 The widget shows only two things:
 
-1. The weather: temperature, condition and place.
+1. The weather: temperature with its unit, condition and place.
 2. The time it was last refreshed, for example `Updated 20:27`.
 
 The colors and the font follow the theme in the app. The widget refreshes with the app, and on its own every 30 minutes.
@@ -79,7 +90,7 @@ The colors and the font follow the theme in the app. The widget refreshes with t
 app/src/main/java/com/freebuff/terminalweather/   Kotlin sources (UI, weather, settings, widget)
 app/src/main/res/layout/                          widget layouts (one for the mono theme)
 app/src/main/res/drawable/                        widget backgrounds
-dist/terminal-weather-1.0.apk                     signed, installable build
+dist/terminal-weather-1.1.apk                     signed, installable build
 keystore/terminalweather.jks                      signing key (alias and passwords: terminalweather)
 site/                                             small download page (optional)
 ```
@@ -91,10 +102,14 @@ You need the Android SDK (platform 34) and JDK 17 or 21. AGP 8.7 does not run on
 
 ```bash
 ./gradlew assembleRelease
-cp app/build/outputs/apk/release/app-release.apk dist/terminal-weather-1.0.apk
+cp app/build/outputs/apk/release/app-release.apk dist/terminal-weather-1.1.apk
 ```
 
 `keystore/terminalweather.jks` signs the APK. Keep it if you want later builds to install over this one.
+
+## Old builds
+
+- `build-1`: version 1.0, Celsius only. It stays in [Releases](https://github.com/WRLS6H05T/terminal-weather/releases).
 
 ## Limits
 

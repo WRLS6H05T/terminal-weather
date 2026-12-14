@@ -21,9 +21,17 @@ class SettingsStore(context: Context) {
             prefs.edit().putString(KEY_CITY, value.trim().ifBlank { DEFAULT_CITY }).apply()
         }
 
+    /** Celsius or Fahrenheit, for the app and the widget. */
+    var unit: TempUnit
+        get() = TempUnit.from(prefs.getString(KEY_UNIT, null))
+        set(value) {
+            prefs.edit().putString(KEY_UNIT, value.name).apply()
+        }
+
     companion object {
         private const val KEY_THEME = "theme"
         private const val KEY_CITY = "city"
+        private const val KEY_UNIT = "unit"
         const val DEFAULT_CITY = "New York"
     }
 }

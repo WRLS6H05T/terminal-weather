@@ -46,6 +46,7 @@ private fun WeatherApp() {
     val state = remember { WeatherState(context, settings, scope) }
 
     var themeId by remember { mutableStateOf(settings.theme) }
+    var unit by remember { mutableStateOf(settings.unit) }
     var city by remember { mutableStateOf(settings.city) }
     var showSettings by remember { mutableStateOf(false) }
 
@@ -83,10 +84,16 @@ private fun WeatherApp() {
             SettingsScreen(
                 palette = palette,
                 selected = themeId,
+                unit = unit,
                 city = city,
                 onThemeChange = { chosen: ThemeId ->
                     themeId = chosen
                     settings.theme = chosen
+                    WeatherWidgetProvider.updateAll(context)
+                },
+                onUnitChange = { chosen: TempUnit ->
+                    unit = chosen
+                    settings.unit = chosen
                     WeatherWidgetProvider.updateAll(context)
                 },
                 onCityChange = { input: String ->
@@ -103,6 +110,7 @@ private fun WeatherApp() {
             HomeScreen(
                 palette = palette,
                 state = state,
+                unit = unit,
                 onOpenSettings = { showSettings = true },
             )
         }

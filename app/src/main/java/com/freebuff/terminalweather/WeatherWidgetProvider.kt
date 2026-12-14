@@ -59,13 +59,20 @@ class WeatherWidgetProvider : AppWidgetProvider() {
         private fun render(context: Context, manager: AppWidgetManager, ids: IntArray) {
             if (ids.isEmpty()) return
             val weather = WeatherCache.load(context)
-            val palette = paletteFor(SettingsStore(context).theme)
+            val settings = SettingsStore(context)
+            val palette = paletteFor(settings.theme)
+            val unit = settings.unit
             for (id in ids) {
-                manager.updateAppWidget(id, buildViews(context, weather, palette))
+                manager.updateAppWidget(id, buildViews(context, weather, palette, unit))
             }
         }
 
-        private fun buildViews(context: Context, weather: Weather?, palette: Palette): RemoteViews {
+        private fun buildViews(
+            context: Context,
+            weather: Weather?,
+            palette: Palette,
+            unit: TempUnit,
+        ): RemoteViews {
             val layout = if (palette.mono) R.layout.widget_weather_mono else R.layout.widget_weather
             val views = RemoteViews(context.packageName, layout)
 
@@ -84,7 +91,7 @@ class WeatherWidgetProvider : AppWidgetProvider() {
 
             views.setTextViewText(
                 R.id.widget_temp,
-                weather?.let { formatTempWithUnit(it.temperature) } ?: "--°C",
+                weather?.let { formatTempWithUnit(it.temperature, unit) } ?: "--${unit.symbol}",
             )
             views.setTextViewText(R.id.widget_condition, weather?.description ?: "Tap to load")
             views.setTextViewText(R.id.widget_city, weather?.placeName ?: "")

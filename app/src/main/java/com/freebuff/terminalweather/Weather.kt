@@ -47,9 +47,24 @@ fun describeCode(code: Int): String = when (code) {
     else -> "Unknown sky"
 }
 
-fun formatTemp(celsius: Double): String = "${celsius.roundToInt()}°"
+/** The unit the user picked for temperatures. The data always comes in Celsius. */
+enum class TempUnit(val symbol: String, val label: String, val short: String) {
+    CELSIUS("°C", "Celsius", "°C"),
+    FAHRENHEIT("°F", "Fahrenheit", "°F");
 
-fun formatTempWithUnit(celsius: Double): String = "${celsius.roundToInt()}°C"
+    fun fromCelsius(celsius: Double): Double =
+        if (this == FAHRENHEIT) celsius * 9.0 / 5.0 + 32.0 else celsius
+
+    companion object {
+        fun from(raw: String?): TempUnit = entries.firstOrNull { it.name == raw } ?: CELSIUS
+    }
+}
+
+fun formatTemp(celsius: Double, unit: TempUnit = TempUnit.CELSIUS): String =
+    "${unit.fromCelsius(celsius).roundToInt()}°"
+
+fun formatTempWithUnit(celsius: Double, unit: TempUnit = TempUnit.CELSIUS): String =
+    "${unit.fromCelsius(celsius).roundToInt()}${unit.symbol}"
 
 fun formatTime(millis: Long): String =
     SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date(millis))

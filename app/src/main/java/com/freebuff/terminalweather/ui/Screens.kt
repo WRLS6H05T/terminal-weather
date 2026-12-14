@@ -37,6 +37,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.freebuff.terminalweather.TempUnit
 import com.freebuff.terminalweather.WeatherState
 import com.freebuff.terminalweather.formatTemp
 import com.freebuff.terminalweather.formatTempWithUnit
@@ -47,6 +48,7 @@ import kotlin.math.roundToInt
 fun HomeScreen(
     palette: Palette,
     state: WeatherState,
+    unit: TempUnit,
     onOpenSettings: () -> Unit,
 ) {
     val font = fontFor(palette)
@@ -97,7 +99,7 @@ fun HomeScreen(
                 Spacer(Modifier.height(8.dp))
                 Row(verticalAlignment = Alignment.Bottom) {
                     Text(
-                        text = weather?.let { formatTemp(it.temperature) } ?: "--°",
+                        text = weather?.let { formatTemp(it.temperature, unit) } ?: "--°",
                         color = palette.text,
                         fontSize = 62.sp,
                         fontFamily = font,
@@ -139,7 +141,11 @@ fun HomeScreen(
             border = BorderStroke(1.dp, palette.border),
         ) {
             Column(Modifier.padding(horizontal = 20.dp, vertical = 12.dp)) {
-                DetailRow("FEELS LIKE", weather?.let { formatTempWithUnit(it.apparent) } ?: "—", palette)
+                DetailRow(
+                    "FEELS LIKE",
+                    weather?.let { formatTempWithUnit(it.apparent, unit) } ?: "—",
+                    palette,
+                )
                 DetailRow("HUMIDITY", weather?.let { "${it.humidity}%" } ?: "—", palette)
                 DetailRow("WIND", weather?.let { "${it.windSpeed.roundToInt()} km/h" } ?: "—", palette)
                 DetailRow("SKY", weather?.let { if (it.isDay) "Day" else "Night" } ?: "—", palette)
@@ -185,8 +191,10 @@ fun HomeScreen(
 fun SettingsScreen(
     palette: Palette,
     selected: ThemeId,
+    unit: TempUnit,
     city: String,
     onThemeChange: (ThemeId) -> Unit,
+    onUnitChange: (TempUnit) -> Unit,
     onCityChange: (String) -> Unit,
     onSaveCity: () -> Unit,
     onBack: () -> Unit,
@@ -229,6 +237,24 @@ fun SettingsScreen(
                 selected = selected == id,
                 current = palette,
                 onClick = { onThemeChange(id) },
+            )
+            Spacer(Modifier.height(8.dp))
+        }
+
+        Spacer(Modifier.height(18.dp))
+        SectionLabel("DEGREES", palette)
+
+        TempUnit.entries.forEach { choice ->
+            OptionRow(
+                label = "${choice.label} (${choice.short})",
+                hint = if (choice == TempUnit.FAHRENHEIT) {
+                    "Degrees Fahrenheit, the widget follows it too"
+                } else {
+                    "Degrees Celsius, the widget follows it too"
+                },
+                selected = unit == choice,
+                palette = palette,
+                onClick = { onUnitChange(choice) },
             )
             Spacer(Modifier.height(8.dp))
         }
@@ -295,6 +321,56 @@ private fun SectionLabel(text: String, palette: Palette) {
         fontWeight = FontWeight.Bold,
         modifier = Modifier.padding(bottom = 8.dp),
     )
+}
+
+@Composable
+private fun OptionRow(
+    label: String,
+    hint: String,
+    selected: Boolean,
+    palette: Palette,
+    onClick: () -> Unit,
+) {
+    val font = fontFor(palette)
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .clickable(onClick = onClick),
+        color = palette.surface,
+        shape = RoundedCornerShape(14.dp),
+        border = BorderStroke(
+            width = if (selected) 2.dp else 1.dp,
+            color = if (selected) palette.accent else palette.border,
+        ),
+    ) {
+        Row(
+            modifier = Modifier.padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column {
+                Text(
+                    text = label,
+                    color = palette.text,
+                    fontSize = 14.sp,
+                    fontFamily = font,
+                    fontWeight = FontWeight.Medium,
+                )
+                Text(
+                    text = hint,
+                    color = palette.dim,
+                    fontSize = 11.sp,
+                    fontFamily = font,
+                )
+            }
+            Spacer(Modifier.weight(1f))
+            Text(
+                text = if (selected) "●" else "○",
+                color = if (selected) palette.accent else palette.dim,
+                fontSize = 14.sp,
+            )
+        }
+    }
 }
 
 @Composable
