@@ -5,7 +5,7 @@
   <p><b>Android weather app and home screen widget with three themes: terminal, colored and greyscale.</b></p>
 
   <p>
-    <a href="https://github.com/WRLS6H05T/terminal-weather/raw/main/dist/terminal-weather-1.0.apk"><b>Download APK</b></a> &nbsp;·&nbsp; <a href="#themes">Themes</a> &nbsp;·&nbsp; <a href="#widget">Widget</a> &nbsp;·&nbsp; <a href="#build-it-yourself">Build</a>
+    <a href="https://github.com/WRLS6H05T/terminal-weather/releases/download/build-1/terminal-weather-1.0.apk"><b>Download APK</b></a> &nbsp;·&nbsp; <a href="#themes">Themes</a> &nbsp;·&nbsp; <a href="#widget">Widget</a> &nbsp;·&nbsp; <a href="#build-it-yourself">Build</a>
   </p>
 
 </div>
@@ -14,13 +14,18 @@
 
 ## Download
 
-**Raw link (open it on the phone, or right-click → Save link as):**
+**Release link (tag `build-1`), open it on the phone or right-click → Save link as:**
+
+<https://github.com/WRLS6H05T/terminal-weather/releases/download/build-1/terminal-weather-1.0.apk>
+
+**Raw link from the repo:**
 
 <https://github.com/WRLS6H05T/terminal-weather/raw/main/dist/terminal-weather-1.0.apk>
 
 Same file, other paths:
 
 - `https://raw.githubusercontent.com/WRLS6H05T/terminal-weather/main/dist/terminal-weather-1.0.apk`
+- Release page: <https://github.com/WRLS6H05T/terminal-weather/releases/tag/build-1>
 - Repo page: <https://github.com/WRLS6H05T/terminal-weather>
 - File in the repo: [`dist/terminal-weather-1.0.apk`](dist/terminal-weather-1.0.apk)
 
