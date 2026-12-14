@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminal Weather — download</title>
+<style>
+  :root {
+    --bg: #05080a;
+    --panel: #0b1210;
+    --line: #1d3a2c;
+    --green: #43ff8b;
+    --dim: #6fae84;
+    --amber: #ffcf4d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(120% 80% at 50% 0%, #0d1a14 0%, var(--bg) 70%);
+    color: var(--green);
+    font: 15px/1.6 "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
+    padding: 32px 18px 64px;
+  }
+  main { max-width: 720px; margin: 0 auto; }
+  .prompt { color: var(--dim); }
+  h1 { font-size: 26px; margin: 4px 0 2px; letter-spacing: .04em; }
+  h1 .cursor { background: var(--green); color: var(--bg); animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  p { margin: 10px 0; }
+  .sub { color: var(--dim); }
+  .card {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    border-radius: 6px;
+    padding: 18px;
+    margin: 22px 0;
+  }
+  a.btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background: var(--green);
+    color: #04120a;
+    font-weight: 700;
+    letter-spacing: .06em;
+    padding: 14px 16px;
+    border-radius: 4px;
+    margin: 4px 0 12px;
+  }
+  a.btn:active { transform: translateY(1px); }
+  .meta { color: var(--dim); font-size: 13px; word-break: break-all; }
+  .hash { color: var(--amber); }
+  h2 { font-size: 15px; letter-spacing: .08em; color: var(--dim); margin: 26px 0 8px; }
+  ul { margin: 8px 0; padding-left: 20px; }
+  li { margin: 6px 0; }
+  code { color: var(--amber); }
+  dl { margin: 0; }
+  dt { color: var(--green); font-weight: 700; margin-top: 12px; }
+  dd { margin: 2px 0 0; color: var(--dim); }
+  footer { color: #3f6a52; font-size: 12px; margin-top: 36px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="prompt">&gt; ./terminal-weather --download</div>
+  <h1>TERMINAL WEATHER<span class="cursor">&nbsp;</span></h1>
+  <p class="sub">Android weather app and home screen widget. Three themes: terminal, colored, greyscale.</p>
+
+  <div class="card">
+    <a class="btn" href="/terminal-weather-1.0.apk" download="terminal-weather-1.0.apk">DOWNLOAD APK</a>
+    <div class="meta">
+      terminal-weather-1.0.apk · 5.7 MB · signed · Android 7.0+<br>
+      package <code>com.freebuff.terminalweather</code><br>
+      SHA-256 <span class="hash">96431b5cc4f5065db57fcb466ef25ef770879fc7f6cd07ed84dc558a421b9ef8</span>
+    </div>
+  </div>
+
+  <h2># INSTALL</h2>
+  <ul>
+    <li>Open the link on the phone, or copy the file to the phone and open it.</li>
+    <li>Android asks once to allow installs from this source. Allow it.</li>
+    <li>With a cable: <code>adb install terminal-weather-1.0.apk</code></li>
+    <li>Check the file first: <code>certutil -hashfile terminal-weather-1.0.apk SHA256</code> on Windows, or <code>sha256sum</code> on Linux and macOS.</li>
+  </ul>
+
+  <h2># THEMES</h2>
+  <dl>
+    <dt>Terminal</dt>
+    <dd>Green on black, monospace text, <code>&gt;</code> prompts and a cursor.</dd>
+    <dt>Colored</dt>
+    <dd>Blue sky panel, white cards, rounded corners, normal text.</dd>
+    <dt>Greyscale</dt>
+    <dd>Grey paper, black text, no color at all, monospace labels.</dd>
+  </dl>
+
+  <h2># WIDGET</h2>
+  <p class="sub">Long-press the home screen → Widgets → Terminal Weather → drag it out. The widget shows the weather and the time it was refreshed, in the theme you picked.</p>
+
+  <h2># DATA</h2>
+  <p class="sub">Weather from Open-Meteo. No key and no account. The phone's location is used only when you give the app the permission.</p>
+
+  <footer>Personal project. Weather data belongs to Open-Meteo.</footer>
+</main>
+</body>
+</html>

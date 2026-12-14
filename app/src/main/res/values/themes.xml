@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.TerminalWeather" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#050805</item>
+        <item name="android:statusBarColor">#00000000</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    </style>
+</resources>
