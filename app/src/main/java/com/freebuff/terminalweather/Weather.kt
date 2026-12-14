@@ -47,6 +47,20 @@ fun describeCode(code: Int): String = when (code) {
     else -> "Unknown sky"
 }
 
+/** Small icon group for the widget. */
+enum class SkyIcon { SUN, PARTLY, CLOUD, RAIN, SNOW, STORM }
+
+/** Picks the icon group for one WMO weather code. */
+fun skyIconFor(code: Int): SkyIcon = when (code) {
+    0, 1 -> SkyIcon.SUN
+    2 -> SkyIcon.PARTLY
+    3, 45, 48 -> SkyIcon.CLOUD
+    51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82 -> SkyIcon.RAIN
+    71, 73, 75, 77, 85, 86 -> SkyIcon.SNOW
+    95, 96, 99 -> SkyIcon.STORM
+    else -> SkyIcon.CLOUD
+}
+
 /** The unit the user picked for temperatures. The data always comes in Celsius. */
 enum class TempUnit(val symbol: String, val label: String, val short: String) {
     CELSIUS("°C", "Celsius", "°C"),
