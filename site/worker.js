@@ -5,7 +5,7 @@ export default {
     if (!url.pathname.endsWith(".apk")) return res;
     const headers = new Headers(res.headers);
     headers.set("Content-Type", "application/vnd.android.package-archive");
-    headers.set("Content-Disposition", 'attachment; filename="terminal-weather-1.2.apk"');
+    headers.set("Content-Disposition", 'attachment; filename="terminal-weather-1.3.apk"');
     headers.set("Cache-Control", "public, max-age=300");
     return new Response(res.body, { status: res.status, headers });
   },

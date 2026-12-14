@@ -102,7 +102,7 @@ class WeatherWidgetProvider : AppWidgetProvider() {
                 R.id.widget_updated,
                 listOfNotNull(
                     weather?.placeName?.takeIf { it.isNotBlank() },
-                    weather?.let { "Updated ${formatTime(it.fetchedAt)}" },
+                    weather?.let { formatTime(it.fetchedAt) },
                 ).joinToString(" · ").ifBlank { "No data yet" },
             )
             return views
