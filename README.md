@@ -5,24 +5,27 @@
   <p><b>Android weather app and home screen widget with three themes: terminal, colored and greyscale.</b></p>
 
   <p>
-    <a href="https://terminal-weather-croudk-preview.freebuff.site/terminal-weather-1.0.apk"><b>Download APK</b></a> &nbsp;·&nbsp; <a href="#themes">Themes</a> &nbsp;·&nbsp; <a href="#widget">Widget</a> &nbsp;·&nbsp; <a href="#build-it-yourself">Build</a>
+    <a href="https://github.com/WRLS6H05T/terminal-weather/raw/main/dist/terminal-weather-1.0.apk"><b>Download APK</b></a> &nbsp;·&nbsp; <a href="#themes">Themes</a> &nbsp;·&nbsp; <a href="#widget">Widget</a> &nbsp;·&nbsp; <a href="#build-it-yourself">Build</a>
   </p>
 
 </div>
 
 ---
 
-## Install
+## Download
 
-**Direct download (open it on the phone, or right-click → Save link as):**
+**Raw link (open it on the phone, or right-click → Save link as):**
 
-<https://terminal-weather-croudk-preview.freebuff.site/terminal-weather-1.0.apk>
+<https://github.com/WRLS6H05T/terminal-weather/raw/main/dist/terminal-weather-1.0.apk>
 
-The download page is at <https://terminal-weather-croudk-preview.freebuff.site/>.
+Same file, other paths:
+
+- `https://raw.githubusercontent.com/WRLS6H05T/terminal-weather/main/dist/terminal-weather-1.0.apk`
+- Repo page: <https://github.com/WRLS6H05T/terminal-weather>
+- File in the repo: [`dist/terminal-weather-1.0.apk`](dist/terminal-weather-1.0.apk)
 
 > `terminal-weather-1.0.apk` · signed · Android 7.0+ · package `com.freebuff.terminalweather` · 5.7 MB
 > SHA-256 `96431b5cc4f5065db57fcb466ef25ef770879fc7f6cd07ed84dc558a421b9ef8` — compare the file before you install it: `sha256sum terminal-weather-1.0.apk`, or `certutil -hashfile terminal-weather-1.0.apk SHA256` on Windows.
-> The file also lives in the repo at [`dist/terminal-weather-1.0.apk`](dist/terminal-weather-1.0.apk) and in the page at [`site/public/terminal-weather-1.0.apk`](site/public/terminal-weather-1.0.apk) — use one of those if the link does not work.
 
 Or copy the file to the phone and open it. Android asks once to allow installs from this source.
 
@@ -73,24 +76,8 @@ app/src/main/res/layout/                          widget layouts (one for the mo
 app/src/main/res/drawable/                        widget backgrounds
 dist/terminal-weather-1.0.apk                     signed, installable build
 keystore/terminalweather.jks                      signing key (alias and passwords: terminalweather)
-site/                                             small download page, hosted at the link above
+site/                                             small download page (optional)
 ```
-
-## Put it on GitHub
-
-This folder is ready to push. Replace `terminal-weather` with the name you want:
-
-```bash
-git init -b main
-git add -A
-git commit -m "Terminal Weather 1.0"
-git remote add origin https://github.com/WRLS6H05T/terminal-weather.git
-git push -u origin main
-```
-
-Then the repo link is `https://github.com/WRLS6H05T/terminal-weather/raw/main/dist/terminal-weather-1.0.apk`.
-To get the release link too, open **Releases → Draft a new release**, tag it `build-1`, attach `dist/terminal-weather-1.0.apk`, and the file is served at:
-`https://github.com/WRLS6H05T/terminal-weather/releases/download/build-1/terminal-weather-1.0.apk`
 
 ## Build it yourself
 
@@ -103,10 +90,6 @@ cp app/build/outputs/apk/release/app-release.apk dist/terminal-weather-1.0.apk
 ```
 
 `keystore/terminalweather.jks` signs the APK. Keep it if you want later builds to install over this one.
-
-## Share the page again
-
-The page lives in `site/`. To publish a new APK, copy it into `site/public/`, then deploy `site/manifest.json` again.
 
 ## Limits
 
