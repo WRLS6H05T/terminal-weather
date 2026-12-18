@@ -1,4 +1,4 @@
 <resources>
     <string name="app_name">Terminal Weather</string>
-    <string name="widget_description">Weather and the time it was refreshed.</string>
+    <string name="widget_description">Weather and the time it was refreshed. Tap to refresh.</string>
 </resources>
